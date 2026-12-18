@@ -1,0 +1,51 @@
+protocol: 2026-07-28
+tools/list -> [
+  {
+    "name": "get_product",
+    "description": "Look up a product by SKU (e.g. \"KB-101\"). Returns name, USD price and units in stock. Call this before telling a user whether an item is available.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "title": "Sku",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku"
+      ],
+      "title": "get_productArguments"
+    },
+    "outputSchema": {
+      "properties": {
+        "sku": {
+          "title": "Sku",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "price_usd": {
+          "title": "Price Usd",
+          "type": "number"
+        },
+        "stock": {
+          "title": "Stock",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sku",
+        "name",
+        "price_usd",
+        "stock"
+      ],
+      "title": "Product",
+      "type": "object"
+    }
+  }
+]
+chars: 608
+tools/call KB-101 -> {"sku": "KB-101", "name": "Mechanical keyboard", "price_usd": 89.0, "stock": 14} isError: False
+tools/call XX-1 -> Error executing tool get_product: No product with SKU 'XX-1' (HTTP 404) isError: True

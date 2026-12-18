@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 05:27:20 GMT
+server: uvicorn
+content-type: application/json
+content-length: 652
+
+{"jsonrpc":"2.0","id":1,"result":{"tools":[{"description":"Look up a product by SKU (e.g. \"KB-101\"). Returns name, USD price and units in stock. Call this before telling a user whether an item is available.","inputSchema":{"properties":{"sku":{"title":"Sku","type":"string"}},"required":["sku"],"type":"object","title":"get_productArguments"},"name":"get_product","outputSchema":{"properties":{"sku":{"title":"Sku","type":"string"},"name":{"title":"Name","type":"string"},"price_usd":{"title":"Price Usd","type":"number"},"stock":{"title":"Stock","type":"integer"}},"required":["sku","name","price_usd","stock"],"type":"object","title":"Product"}}]}}

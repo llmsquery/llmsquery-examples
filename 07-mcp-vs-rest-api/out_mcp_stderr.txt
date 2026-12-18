@@ -1,0 +1,3 @@
+[12/18/26 11:26:40] INFO     Tool 'get_product' failed: "Error    server.py:453
+                             executing tool get_product: No                    
+                             product with SKU 'XX-1' (HTTP 404)"               
