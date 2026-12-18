@@ -1,0 +1,37 @@
+{
+ "model": "llama3.2:3b",
+ "mode": "default",
+ "runs": [
+  {
+   "wall_s": 46.53,
+   "load_s": 17.21,
+   "prompt_tokens": 42,
+   "prompt_tok_s": 15.7,
+   "gen_tokens": 183,
+   "gen_tok_s": 7.49,
+   "response": "Retrieval-Augmented Generation (RAG) is a technique used in natural language processing (NLP) to improve the quality of generated text. It combines the strengths of two models: a text generator and a retriever.\n\nThe text generator creates a new piece of text based on a given prompt or input. The retriever, on the other hand, searches for relevant text in a large database or corpus. The idea is to use the retriever to find the most relevant text related to the prompt, and then use the generator to create a new piece of text based on that retrieved text.\n\nThis approach helps to generate more accurate and coherent text by leveraging the strengths of both models. The retriever provides context and background information, while the generator creates a new piece of text that is more informed and relevant. RAG is particularly useful for tasks like text summarization, question answering, and content generation.",
+   "task": "explain"
+  },
+  {
+   "wall_s": 22.46,
+   "load_s": 0.01,
+   "prompt_tokens": 49,
+   "prompt_tok_s": 45.0,
+   "gen_tokens": 175,
+   "gen_tok_s": 9.09,
+   "response": "def fibonacci(n):\n    \"\"\"\n    Returns the n-th Fibonacci number iteratively.\n\n    The Fibonacci sequence is a series of numbers where a number is the sum of the two preceding ones, usually starting with 0 and 1.\n\n    Args:\n        n (int): The position of the Fibonacci number to return.\n\n    Returns:\n        int: The n-th Fibonacci number.\n\n    Raises:\n        ValueError: If n is a negative integer.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b",
+   "task": "code"
+  },
+  {
+   "wall_s": 48.2,
+   "load_s": 0.01,
+   "prompt_tokens": 47,
+   "prompt_tok_s": 98.9,
+   "gen_tokens": 376,
+   "gen_tok_s": 8.24,
+   "response": "Here are five bullet points summarizing the trade-offs of running a Large Language Model (LLM) locally versus using a cloud API:\n\n\u2022 **Control and Customization**: Running an LLM locally provides full control and customization over the model's architecture, training data, and deployment. You can tailor the model to your specific needs and experiment with different configurations without relying on a cloud provider's limitations. However, this comes at the cost of managing the infrastructure and resources required to run the model.\n\n\u2022 **Scalability and Performance**: Cloud APIs typically offer more scalable and performant infrastructure, allowing you to handle large volumes of requests and data without worrying about local hardware limitations. However, this comes at a cost, and you'll need to pay for the resources you use, which can add up quickly.\n\n\u2022 **Cost and Resource Utilization**: Running an LLM locally requires significant resources (e.g., GPU, CPU, memory) and can be expensive, especially if you're using high-end hardware. In contrast, cloud APIs often provide a pay-as-you-go model, where you only pay for the resources you use, which can be more cost-effective for smaller-scale applications.\n\n\u2022 **Security and Data Protection**: Running an LLM locally means you have full control over data storage, security, and access controls. However, this also means you're responsible for ensuring the model's security and compliance with relevant regulations. Cloud APIs, on the other hand, often provide robust security features and compliance with industry standards, but you may need to rely on the provider's security measures.\n\n\u2022 **Maintenance and Updates**: Running an LLM locally requires ongoing maintenance and updates to ensure the model remains accurate, secure, and performant. Cloud APIs typically handle updates and maintenance for you, but you may need to rely on the provider's update schedule and patching process, which can be unpredictable.",
+   "task": "summarise"
+  }
+ ],
+ "ollama_ps": "NAME           ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nllama3.2:3b    a80c4f17acd5    2.6 GB    66%/34% CPU/GPU    4096       llamacpp    4 minutes from now    \n"
+}
