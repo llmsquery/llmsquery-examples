@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "notes": {
+      "command": "/Users/you/mcp-notes/.venv/bin/python",
+      "args": ["/Users/you/mcp-notes/notes_server.py"],
+      "env": {
+        "NOTES_OWNER": "demo-user"
+      }
+    }
+  }
+}

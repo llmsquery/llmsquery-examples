@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "notes": {
+      "type": "stdio",
+      "command": "C:\\Users\\you\\mcp-notes\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\you\\mcp-notes\\notes_server.py"],
+      "env": {
+        "NOTES_OWNER": "${NOTES_OWNER:-demo-user}"
+      },
+      "tools": ["*"]
+    },
+    "microsoftLearn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "tools": ["*"]
+    }
+  }
+}
