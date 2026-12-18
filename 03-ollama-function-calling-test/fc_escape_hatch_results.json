@@ -1,0 +1,106 @@
+{
+  "capital": {
+    "prompt": "What is the capital of France?",
+    "seconds": 5.96,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_7cmiq58q",
+          "function": {
+            "index": 0,
+            "name": "get_weather",
+            "arguments": {
+              "city": "Paris",
+              "unit": "celsius"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "rest_api": {
+    "prompt": "Explain in one sentence what a REST API is.",
+    "seconds": 7.26,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_r0wowkfy",
+          "function": {
+            "index": 0,
+            "name": "answer_directly",
+            "arguments": {
+              "answer": "A REST API is a web service that follows the Representational State of Resource (REST) architectural style, allowing clients to interact with resources on the server using standard HTTP requests."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "weather": {
+    "prompt": "What's the weather in Dhaka right now, in celsius?",
+    "seconds": 4.36,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_hrq4wk47",
+          "function": {
+            "index": 0,
+            "name": "get_weather",
+            "arguments": {
+              "city": "Dhaka",
+              "unit": "celsius"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "two_tools": {
+    "prompt": "Convert 250 US dollars to euros, and tell me the current time in London.",
+    "seconds": 9.27,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_kyctzklz",
+          "function": {
+            "index": 0,
+            "name": "convert_currency",
+            "arguments": {
+              "amount": "250",
+              "from_currency": "USD",
+              "to_currency": "EUR"
+            }
+          }
+        },
+        {
+          "id": "call_hmnpuo8k",
+          "function": {
+            "index": 1,
+            "name": "get_time",
+            "arguments": {
+              "timezone": "Europe/London"
+            }
+          }
+        },
+        {
+          "id": "call_g244u9s1",
+          "function": {
+            "index": 2,
+            "name": "answer_directly",
+            "arguments": {
+              "answer": "The current time in London is the time displayed on your device, as it is the current local time."
+            }
+          }
+        }
+      ]
+    }
+  }
+}
