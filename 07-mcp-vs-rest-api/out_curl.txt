@@ -1,0 +1,28 @@
+== REST
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.1
+Date: Fri, 18 Dec 2026 05:27:37 GMT
+Content-Type: application/json
+Content-Length: 80
+
+{"sku": "KB-101", "name": "Mechanical keyboard", "price_usd": 89.0, "stock": 14}
+== discover
+{"jsonrpc":"2.0","id":0,"result":{"cacheScope":"private","capabilities":{"prompts":{"listChanged":true},"resources":{"listChanged":true,"subscribe":true},"tools":{"listChanged":true}},"resultType":"complete","supportedVersions":["2026-07-28"],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"inventory","version":""}}}}
+== tools/list
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 05:27:36 GMT
+server: uvicorn
+content-length: 790
+content-type: application/json
+
+{"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"Look up a product by SKU (e.g. \"KB-101\"). Returns name, USD price and units in stock. Call this before telling a user whether an item is available.","inputSchema":{"type":"object","properties":{"sku":{"title":"Sku","type":"string"}},"required":["sku"],"title":"get_productArguments"},"name":"get_product","outputSchema":{"properties":{"sku":{"title":"Sku","type":"string"},"name":{"title":"Name","type":"string"},"price_usd":{"title":"Price Usd","type":"number"},"stock":{"title":"Stock","type":"integer"}},"required":["sku","name","price_usd","stock"],"title":"Product","type":"object"}}],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"inventory","version":""}}}}
+== tools/call
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 05:27:37 GMT
+server: uvicorn
+content-length: 395
+content-type: application/json
+
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"{\n  \"sku\": \"KB-101\",\n  \"name\": \"Mechanical keyboard\",\n  \"price_usd\": 89.0,\n  \"stock\": 14\n}","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"sku":"KB-101","name":"Mechanical keyboard","price_usd":89.0,"stock":14},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"inventory","version":""}}}}
+== tools/call no header version
+{"jsonrpc":"2.0","id":4,"error":{"code":-32020,"message":"mcp-name header does not match the request body's 'name' parameter"}}

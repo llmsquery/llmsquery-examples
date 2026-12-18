@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 05:27:20 GMT
+server: uvicorn
+content-type: application/json
+content-length: 290
+
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"{\n  \"sku\": \"KB-101\",\n  \"name\": \"Mechanical keyboard\",\n  \"price_usd\": 89.0,\n  \"stock\": 14\n}","type":"text"}],"isError":false,"structuredContent":{"sku":"KB-101","name":"Mechanical keyboard","price_usd":89.0,"stock":14}}}

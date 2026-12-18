@@ -1,0 +1,5 @@
+prompt tokens without tools: 40
+prompt tokens with 1 MCP tool: 200
+model asked for: [{"index": 0, "name": "get_product", "arguments": {"sku": "KB-101"}}]
+MCP tools/call -> {"sku": "KB-101", "name": "Mechanical keyboard", "price_usd": 89.0, "stock": 14}
+answer: The KB-101 keyboard is currently in stock. It costs $89.00 USD.
