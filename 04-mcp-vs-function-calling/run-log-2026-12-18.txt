@@ -1,0 +1,30 @@
+### fc_weather  started 2026-12-18T11:27:15+06:00
+tool_calls: [{"id": "call_yu7r13g8", "function": {"index": 0, "name": "get_weather", "arguments": {"city": "Dhaka", "unit": "celsius"}}}]
+answer: The current weather in Dhaka is haze with a temperature of 24 degrees Celsius.
+(elapsed 11s)
+### mcp_client  started 2026-12-18T11:27:26+06:00
+protocol: 2026-07-28
+tools/list -> {"name": "get_weather", "description": "Get the current weather for a city.", "inputSchema": {"type": "object", "properties": {"city": {"title": "City", "type": "string"}, "unit": {"default": "celsius", "enum": ["celsius", "fahrenheit"], "title": "Unit", "type": "string"}}, "required": ["city"], "title": "get_weatherArguments"}}
+tools/list -> {"name": "get_time", "description": "Get the current local time in an IANA timezone, e.g. Asia/Dhaka.", "inputSchema": {"type": "object", "properties": {"timezone": {"title": "Timezone", "type": "string"}}, "required": ["timezone"], "title": "get_timeArguments"}, "outputSchema": {"properties": {"result": {"title": "Result", "type": "string"}}, "required": ["result"], "title": "get_timeOutput", "type": "object"}}
+tools/call -> {"city": "Dhaka", "temperature": 24, "unit": "celsius", "condition": "haze"}
+(elapsed 4s)
+### bridge  started 2026-12-18T11:27:30+06:00
+discovered via MCP: ['get_weather', 'get_time']
+
+user: What's the weather in Dhaka right now, in celsius?
+model picked: get_weather {"city": "Dhaka", "unit": "celsius"}
+mcp tools/call -> { "city": "Dhaka", "temperature": 24, "unit": "celsius", "condition": "haze" }
+model answer: The current weather in Dhaka is haze with a temperature of 24 degrees Celsius.
+
+user: What time is it in Tokyo?
+model picked: get_time {"timezone": "Asia/Tokyo"}
+mcp tools/call -> 2026-12-18 14:27
+model answer: The current time in Tokyo is 2:27 PM.
+(elapsed 24s)
+### bridge_irrelevant  started 2026-12-18T11:27:54+06:00
+
+user: What is the capital of France?
+model picked: get_time {"timezone": "Europe/Paris"}
+mcp tools/call -> 2026-12-18 06:28
+model answer: The capital of France is Paris.
+(elapsed 44s)
