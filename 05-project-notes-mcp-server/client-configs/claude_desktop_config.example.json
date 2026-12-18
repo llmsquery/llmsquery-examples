@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "project-notes": {
+      "command": "C:\\path\\to\\project-notes-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\project-notes-mcp\\notes_server.py"],
+      "env": {
+        "NOTES_DIR": "C:\\path\\to\\your\\notes"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "project-notes": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--with", "mcp[cli]", "mcp", "run", "/absolute/path/to/notes_server.py"],
+      "env": {
+        "NOTES_DIR": "/absolute/path/to/your/notes"
+      }
+    }
+  }
+}
