@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "notes-owner",
+      "description": "Name to tag notes with",
+      "password": false
+    }
+  ],
+  "servers": {
+    "notes": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["${workspaceFolder}/notes_server.py"],
+      "env": {
+        "NOTES_OWNER": "${input:notes-owner}"
+      }
+    }
+  }
+}

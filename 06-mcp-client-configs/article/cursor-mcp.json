@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "notes": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["${workspaceFolder}/notes_server.py"],
+      "env": {
+        "NOTES_OWNER": "${env:NOTES_OWNER}"
+      }
+    },
+    "microsoftLearn": {
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}
