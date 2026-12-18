@@ -1,0 +1,2 @@
+REST GET /products/KB-101: 80 bytes
+MCP tools/call get_product: 395 bytes
