@@ -1,0 +1,259 @@
+{
+  "model": "llama3.2:3b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096
+  },
+  "native": {
+    "single": {
+      "prompt": "What's the weather in Dhaka right now, in celsius?",
+      "seconds": 11.62,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_xphiq4t5",
+            "function": {
+              "index": 0,
+              "name": "get_weather",
+              "arguments": {
+                "city": "Dhaka",
+                "unit": "celsius"
+              }
+            }
+          }
+        ]
+      },
+      "eval_count": 20,
+      "done_reason": "stop"
+    },
+    "parallel_same_tool": {
+      "prompt": "What's the weather in Paris and in Tokyo?",
+      "seconds": 7.59,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_7vk4z1px",
+            "function": {
+              "index": 0,
+              "name": "get_weather",
+              "arguments": {
+                "city": "Paris",
+                "unit": "celsius"
+              }
+            }
+          },
+          {
+            "id": "call_ehht6uus",
+            "function": {
+              "index": 1,
+              "name": "get_weather",
+              "arguments": {
+                "city": "Tokyo",
+                "unit": "celsius"
+              }
+            }
+          }
+        ]
+      },
+      "eval_count": 37,
+      "done_reason": "stop"
+    },
+    "two_different_tools": {
+      "prompt": "Convert 250 US dollars to euros, and tell me the current time in London.",
+      "seconds": 6.64,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_09lyl0t8",
+            "function": {
+              "index": 0,
+              "name": "convert_currency",
+              "arguments": {
+                "to_currency": "EUR",
+                "amount": "250",
+                "from_currency": "USD"
+              }
+            }
+          },
+          {
+            "id": "call_z1qdbl20",
+            "function": {
+              "index": 1,
+              "name": "get_time",
+              "arguments": {
+                "timezone": "Europe/London"
+              }
+            }
+          }
+        ]
+      },
+      "eval_count": 38,
+      "done_reason": "stop"
+    },
+    "no_tool_needed": {
+      "prompt": "What is the capital of France?",
+      "seconds": 7.33,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_n08xsj6l",
+            "function": {
+              "index": 0,
+              "name": "get_weather",
+              "arguments": {
+                "city": "Paris",
+                "unit": "celsius"
+              }
+            }
+          }
+        ]
+      },
+      "eval_count": 18,
+      "done_reason": "stop"
+    }
+  },
+  "openai": {
+    "single": {
+      "prompt": "What's the weather in Dhaka right now, in celsius?",
+      "seconds": 4.45,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_bsf9ebox",
+            "index": 0,
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Dhaka\",\"unit\":\"celsius\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    },
+    "parallel_same_tool": {
+      "prompt": "What's the weather in Paris and in Tokyo?",
+      "seconds": 10.42,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_og6gff4e",
+            "index": 0,
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"unit\":\"celsius\",\"city\":\"Paris\"}"
+            }
+          },
+          {
+            "id": "call_oqxm2f6m",
+            "index": 1,
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"unit\":\"celsius\",\"city\":\"Tokyo\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    },
+    "two_different_tools": {
+      "prompt": "Convert 250 US dollars to euros, and tell me the current time in London.",
+      "seconds": 6.2,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_nyq7b03j",
+            "index": 0,
+            "type": "function",
+            "function": {
+              "name": "convert_currency",
+              "arguments": "{\"amount\":\"250\",\"from_currency\":\"USD\",\"to_currency\":\"EUR\"}"
+            }
+          },
+          {
+            "id": "call_ua2uqpuc",
+            "index": 1,
+            "type": "function",
+            "function": {
+              "name": "get_time",
+              "arguments": "{\"timezone\":\"Europe/London\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    },
+    "no_tool_needed": {
+      "prompt": "What is the capital of France?",
+      "seconds": 3.97,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_z3ny6sw6",
+            "index": 0,
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  },
+  "round_trip": {
+    "messages_sent": [
+      {
+        "role": "user",
+        "content": "What's the weather in Dhaka right now, in celsius?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_xphiq4t5",
+            "function": {
+              "index": 0,
+              "name": "get_weather",
+              "arguments": {
+                "city": "Dhaka",
+                "unit": "celsius"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_name": "get_weather",
+        "content": "{\"city\": \"Dhaka\", \"temperature\": 24, \"unit\": \"celsius\", \"condition\": \"haze\"}"
+      }
+    ],
+    "seconds": 5.51,
+    "final": {
+      "role": "assistant",
+      "content": "The current weather in Dhaka is haze with a temperature of 24 degrees Celsius."
+    }
+  }
+}

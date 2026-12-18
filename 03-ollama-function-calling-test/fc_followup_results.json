@@ -1,0 +1,118 @@
+{
+  "no_tool_needed_with_system_prompt": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You can call tools, but only when the user's request needs one. If you can answer from your own knowledge, answer directly without calling any tool."
+      },
+      {
+        "role": "user",
+        "content": "What is the capital of France?"
+      }
+    ],
+    "seconds": 8.3,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_l291mkgb",
+          "function": {
+            "index": 0,
+            "name": "get_weather",
+            "arguments": {
+              "city": "Paris",
+              "unit": "celsius"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "no_tool_needed_2": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You can call tools, but only when the user's request needs one. If you can answer from your own knowledge, answer directly without calling any tool."
+      },
+      {
+        "role": "user",
+        "content": "Explain in one sentence what a REST API is."
+      }
+    ],
+    "seconds": 4.56,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_0oofq9xl",
+          "function": {
+            "index": 0,
+            "name": "convert_currency",
+            "arguments": {
+              "amount": "100",
+              "from_currency": "USD",
+              "to_currency": "EUR"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "weather_with_system_prompt": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You can call tools, but only when the user's request needs one. If you can answer from your own knowledge, answer directly without calling any tool."
+      },
+      {
+        "role": "user",
+        "content": "What's the weather in Dhaka right now, in celsius?"
+      }
+    ],
+    "seconds": 5.02,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_2hoxgvhn",
+          "function": {
+            "index": 0,
+            "name": "get_weather",
+            "arguments": {
+              "city": "Dhaka",
+              "unit": "celsius"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "no_tool_no_system_2": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain in one sentence what a REST API is."
+      }
+    ],
+    "seconds": 3.63,
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_vk80pay0",
+          "function": {
+            "index": 0,
+            "name": "get_time",
+            "arguments": {
+              "timezone": "UTC"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
