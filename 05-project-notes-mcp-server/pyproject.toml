@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-notes-mcp"
+version = "0.1.0"
+description = "MCP server that searches, reads and adds Markdown notes in one folder"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+project-notes-mcp = "notes_server:main"
+
+[tool.setuptools]
+py-modules = ["notes_server"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
