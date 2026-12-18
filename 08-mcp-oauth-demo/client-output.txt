@@ -1,0 +1,32 @@
+OAuth flow error
+Traceback (most recent call last):
+  File "C:\path\to\project\.venv\Lib\site-packages\mcp\client\auth\oauth2.py", line 785, in _auth_flow
+    token_response = yield await self._perform_authorization()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\path\to\project\.venv\Lib\site-packages\mcp\client\auth\oauth2.py", line 381, in _perform_authorization
+    auth_code, code_verifier = await self._perform_authorization_code_grant()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\path\to\project\.venv\Lib\site-packages\mcp\client\auth\oauth2.py", line 430, in _perform_authorization_code_grant
+    await self.context.redirect_handler(authorization_url)
+  File "C:\path\to\project\demo\client_demo.py", line 44, in redirect_handler
+    raise StopAtBrowser()
+StopAtBrowser
+-> POST http://127.0.0.1:8000/mcp
+<- 401
+-> GET http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp
+<- 200
+-> GET http://127.0.0.1:9000/.well-known/oauth-authorization-server
+<- 200
+
+[redirect_handler] the client would now open this URL in the browser:
+  http://127.0.0.1:9000/authorize
+    response_type = code
+    client_id = https://client.example.com/oauth/client-metadata.json
+    redirect_uri = http://127.0.0.1:3000/callback
+    state = KuItGkdKnXQO2K-ijna_E0n_1Rwf6cAAF7t0Z6UKttk
+    code_challenge = U0VUGEpmm85X0TkJ2NQUefMz_5lLyLUXU2GAHlwT7ME
+    code_challenge_method = S256
+    resource = http://127.0.0.1:8000/mcp
+    scope = notes:read
+
+stopped: ExceptionGroup

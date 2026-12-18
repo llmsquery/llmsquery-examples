@@ -1,0 +1,35 @@
+$ curl -i -X POST $URL  (no Authorization header)
+HTTP/1.1 401 Unauthorized
+date: Fri, 18 Dec 2026 05:27:54 GMT
+server: uvicorn
+content-type: application/json
+content-length: 74
+www-authenticate: Bearer error="invalid_token", error_description="Authentication required", resource_metadata="http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp"
+
+{"error": "invalid_token", "error_description": "Authentication required"}
+
+$ curl -s http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp
+{"resource":"http://127.0.0.1:8000/mcp","authorization_servers":["http://127.0.0.1:9000"],"scopes_supported":["notes:read"],"bearer_methods_supported":["header"]}
+
+$ curl -i ... -H "Authorization: Bearer test-token-for-another-api"
+HTTP/1.1 401 Unauthorized
+date: Fri, 18 Dec 2026 05:27:55 GMT
+server: uvicorn
+content-type: application/json
+content-length: 74
+www-authenticate: Bearer error="invalid_token", error_description="Authentication required", resource_metadata="http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp"
+
+{"error": "invalid_token", "error_description": "Authentication required"}
+
+$ curl -i ... -H "Authorization: Bearer test-token-without-scope"
+HTTP/1.1 403 Forbidden
+date: Fri, 18 Dec 2026 05:27:55 GMT
+server: uvicorn
+content-type: application/json
+content-length: 82
+www-authenticate: Bearer error="insufficient_scope", error_description="Required scope: notes:read", resource_metadata="http://127.0.0.1:8000/.well-known/oauth-protected-resource/mcp"
+
+{"error": "insufficient_scope", "error_description": "Required scope: notes:read"}
+
+$ curl -s ... -H "Authorization: Bearer test-token-for-this-server"  (tools/call whoami)
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"client_id=https://client.example.com/oauth/client-metadata.json scopes=['notes:read']","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"result":"client_id=https://client.example.com/oauth/client-metadata.json scopes=['notes:read']"},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"notes","version":""}}}}
