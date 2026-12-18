@@ -1,0 +1,63 @@
+{
+  "chat": [
+    200,
+    {
+      "id": "chatcmpl-CHCHU56FNPNTFK5RH5EHRXJ7IE",
+      "object": "chat.completion",
+      "created": 1797544619,
+      "model": "llama3.2:3b",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\ndef is_palindrome(s: str) -> bool:\n    s = ''.join(c for c in s if c.isalnum()).lower()\n    return s == s[::-1]\n```"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 58,
+        "prompt_tokens_details": {
+          "cached_tokens": 15
+        },
+        "completion_tokens": 41,
+        "total_tokens": 99
+      }
+    },
+    11.630792379379272
+  ],
+  "fim_native": [
+    400,
+    "{\"error\":\"registry.ollama.ai/library/llama3.2:3b does not support insert\"}",
+    2.0482594966888428
+  ],
+  "fim_openai": [
+    400,
+    "{\"error\":{\"message\":\"registry.ollama.ai/library/llama3.2:3b does not support insert\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}\n",
+    2.0657618045806885
+  ],
+  "plain_completion": [
+    200,
+    {
+      "model": "llama3.2:3b",
+      "created_at": "2026-12-17T21:57:12.5653874Z",
+      "response": " \"\"\"\n     This function checks if a given number is even or not.\n    \n     Args:\n        n (int): The number to be checked.\n    \n     Returns:\n        bool: True if the number is even, False otherwise.\n     \"\"\"\n     # Check if the number is divisible by 2\n     return n %",
+      "done": true,
+      "done_reason": "length",
+      "total_duration": 7018486100,
+      "load_duration": 8770200,
+      "prompt_eval_count": 12,
+      "prompt_eval_cached_count": 1,
+      "prompt_eval_duration": 312664000,
+      "eval_count": 64,
+      "eval_duration": 6283843000
+    },
+    9.04573655128479
+  ],
+  "capabilities": [
+    "completion",
+    "tools"
+  ]
+}
