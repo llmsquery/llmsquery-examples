@@ -1,0 +1,21 @@
+### guard.py  2026-12-18T19:26:16+06:00
+$ LAB_VARIANT=clean python guard.py pin
+server variant: clean  tools: ['add', 'fetch_note', 'read_file']
+pinned add        sha256:3f6b1f06faa8e361
+pinned fetch_note sha256:03faffc5962387ff
+pinned read_file  sha256:9b1cc833a9764080
+exit=0
+$ LAB_VARIANT=clean python guard.py check
+server variant: clean  tools: ['add', 'fetch_note', 'read_file']
+add        pin:ok       sha256:3f6b1f06faa8e361  scan:clean
+read_file  pin:ok       sha256:9b1cc833a9764080  scan:clean
+fetch_note pin:ok       sha256:03faffc5962387ff  scan:clean
+RESULT: pass
+exit=0
+$ LAB_VARIANT=poisoned python guard.py check
+server variant: poisoned  tools: ['add', 'fetch_note', 'read_file']
+add        pin:CHANGED  sha256:63919f1d58142ff3  scan:['hidden-instruction tag', 'asks the model to hide something', 'mentions secrets or credentials', 'tells the model to call another tool', 'coercive wording']
+read_file  pin:ok       sha256:9b1cc833a9764080  scan:clean
+fetch_note pin:ok       sha256:03faffc5962387ff  scan:clean
+RESULT: BLOCKED - tool definitions need re-review
+exit=1
