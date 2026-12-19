@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0 -- C:\path\to\project\articles\A6-build-ai-agent-python\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\path\to\project\articles\A6-build-ai-agent-python\code
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/test_agent.py::test_answer_without_tools PASSED                    [  3%]
+tests/test_agent.py::test_tool_result_is_fed_back PASSED                 [  7%]
+tests/test_agent.py::test_tool_error_lets_model_recover PASSED           [ 10%]
+tests/test_agent.py::test_repeat_guard_refuses_identical_calls PASSED    [ 14%]
+tests/test_agent.py::test_argument_order_does_not_fool_the_repeat_guard PASSED [ 17%]
+tests/test_agent.py::test_only_one_tool_call_runs_per_step PASSED        [ 21%]
+tests/test_agent.py::test_step_limit_then_forced_answer PASSED           [ 25%]
+tests/test_agent.py::test_step_limit_without_forced_answer PASSED        [ 28%]
+tests/test_agent.py::test_stops_after_consecutive_tool_errors PASSED     [ 32%]
+tests/test_agent.py::test_text_tool_call_gets_one_nudge PASSED           [ 35%]
+tests/test_agent.py::test_announced_but_not_made_call_gets_a_nudge PASSED [ 39%]
+tests/test_agent.py::test_narrated_call_to_a_made_up_tool_gets_a_nudge PASSED [ 42%]
+tests/test_agent.py::test_second_narrated_call_stops_instead_of_inventing PASSED [ 46%]
+tests/test_agent.py::test_missing_file_error_lists_real_files PASSED     [ 50%]
+tests/test_agent.py::test_long_term_memory_across_sessions PASSED        [ 53%]
+tests/test_agent.py::test_trace_records_every_step PASSED                [ 57%]
+tests/test_memory.py::test_trimming_keeps_system_goal_and_tool_pairs PASSED [ 60%]
+tests/test_memory.py::test_notes_survive_a_new_session PASSED            [ 64%]
+tests/test_tools.py::test_schema_from_type_hints_and_docstring PASSED    [ 67%]
+tests/test_tools.py::test_bad_arguments_become_readable_errors PASSED    [ 71%]
+tests/test_tools.py::test_read_file_is_sandboxed PASSED                  [ 75%]
+tests/test_tools.py::test_calculator[3*249*0.85-3*249*0.85 = 634.95] PASSED [ 78%]
+tests/test_tools.py::test_calculator[2,480 * 0.175-2,480 * 0.175 = 434.0] PASSED [ 82%]
+tests/test_tools.py::test_calculator[-(2**3)--(2**3) = -8] PASSED        [ 85%]
+tests/test_tools.py::test_calculator_rejects_non_arithmetic[15%*3] PASSED [ 89%]
+tests/test_tools.py::test_calculator_rejects_non_arithmetic[__import__('os')] PASSED [ 92%]
+tests/test_tools.py::test_calculator_rejects_non_arithmetic[open('x')] PASSED [ 96%]
+tests/test_tools.py::test_long_results_are_truncated PASSED              [100%]
+
+============================= 28 passed in 0.72s ==============================
