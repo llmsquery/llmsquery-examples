@@ -1,0 +1,8 @@
+Q1 LangGraph 0 [tool] get_order_status('A-1042') / Your order A-1042 has been shipped via DHL and is expected to arrive on January 6, 2027. 
+Q1 Pydantic AI 0 [tool] get_order_status('A-1042') / Your order A-1042 has been shipped via DHL and is expected to arrive on January 6, 2027. 
+Q1 smolagents 0 [tool] get_order_status('A-1042') / Your order A-1042 has shipped via DHL and is expected to arrive on January 6, 2027. 
+Q1 OpenAI Agents SDK 0 [tool] get_order_status('A-1042') / Your order A-1042 has been shipped via DHL and is expected to arrive on January 6, 2027. 
+Q2 LangGraph 0 [tool] get_order_status('Z-999') / I apologize, but it appears that your order Z-999 was not found in our system. Could you please provide more information or check your order number to ensure it is a 
+Q2 Pydantic AI 0 [tool] get_order_status('Z-999') / I apologize, but it appears that your order Z-999 was not found in our system. Could you please provide more information or check if the order number is correct? If  
+Q2 smolagents 0 [tool] get_order_status('Z-999') / [tool] get_order_status('Z-999') / The order Z-999 was not found. 
+Q2 OpenAI Agents SDK 0 [tool] get_order_status('Z-999') / I apologize, but it appears that your order Z-999 was not found in our system. Could you please provide more information or check if the order number is correct? If  

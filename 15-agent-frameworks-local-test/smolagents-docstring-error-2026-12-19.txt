@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "C:\path\to\project\articles\A4-best-ai-agent-frameworks\test\.venv-smolagents\Lib\site-packages\smolagents\tools.py", line 1126, in tool
+    tool_json_schema = get_json_schema(tool_function)["function"]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\path\to\project\articles\A4-best-ai-agent-frameworks\test\.venv-smolagents\Lib\site-packages\smolagents\_function_type_hints_utils.py", line 218, in get_json_schema
+    raise DocstringParsingException(
+smolagents._function_type_hints_utils.DocstringParsingException: Cannot generate JSON schema for get_order_status because the docstring has no description for the argument 'order_id'
