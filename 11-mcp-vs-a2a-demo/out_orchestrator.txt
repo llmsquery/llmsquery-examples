@@ -1,0 +1,68 @@
+Discovered: Stock Agent | skills: ['stock_check']
+--- {
+ "task": {
+  "id": "cd08053e-3d1c-41ad-81f0-c9a5fe02b05d",
+  "contextId": "54d41c8b-373b-48c8-81ed-09993a26183e",
+  "status": {
+   "state": "TASK_STATE_SUBMITTED"
+  },
+  "history": [
+   {
+    "messageId": "e985c9a7-3ec9-49d9-a435-dcd8f47f85a2",
+    "contextId": "54d41c8b-373b-48c8-81ed-09993a26183e",
+    "taskId": "cd08053e-3d1c-41ad-81f0-c9a5fe02b05d",
+    "role": "ROLE_USER",
+    "parts": [
+     {
+      "text": "Is KB-101 in stock?"
+     }
+    ]
+   }
+  ]
+ }
+}
+--- {
+ "statusUpdate": {
+  "taskId": "cd08053e-3d1c-41ad-81f0-c9a5fe02b05d",
+  "contextId": "54d41c8b-373b-48c8-81ed-09993a26183e",
+  "status": {
+   "state": "TASK_STATE_WORKING",
+   "message": {
+    "messageId": "90fa7c74-1159-4074-bbbd-55cc7f4836b8",
+    "role": "ROLE_AGENT",
+    "parts": [
+     {
+      "text": "Checking the warehouse via MCP..."
+     }
+    ]
+   },
+   "timestamp": "2026-12-18T13:31:30.686349Z"
+  }
+ }
+}
+--- {
+ "artifactUpdate": {
+  "taskId": "cd08053e-3d1c-41ad-81f0-c9a5fe02b05d",
+  "contextId": "54d41c8b-373b-48c8-81ed-09993a26183e",
+  "artifact": {
+   "artifactId": "b3fd4236-581d-470b-b364-8338b5850217",
+   "name": "stock_answer",
+   "parts": [
+    {
+     "text": "KB-101 is in stock and we have 14 units available.",
+     "mediaType": "text/plain"
+    }
+   ]
+  }
+ }
+}
+--- {
+ "statusUpdate": {
+  "taskId": "cd08053e-3d1c-41ad-81f0-c9a5fe02b05d",
+  "contextId": "54d41c8b-373b-48c8-81ed-09993a26183e",
+  "status": {
+   "state": "TASK_STATE_COMPLETED",
+   "timestamp": "2026-12-18T13:31:44.669587Z"
+  }
+ }
+}
