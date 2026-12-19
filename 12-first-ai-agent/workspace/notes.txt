@@ -1,0 +1,3 @@
+Project kickoff is on 12 January.
+Owner: Data team.
+Status: waiting for API keys.
