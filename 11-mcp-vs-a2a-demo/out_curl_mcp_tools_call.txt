@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"{\n  \"sku\": \"KB-101\",\n  \"units\": 14\n}","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"sku":"KB-101","units":14},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"warehouse","version":""}}}}
