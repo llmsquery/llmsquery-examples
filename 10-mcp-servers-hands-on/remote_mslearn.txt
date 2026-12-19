@@ -1,0 +1,4 @@
+https://learn.microsoft.com/api/mcp: protocol 2026-07-28, 3 tools
+  microsoft_docs_search  annotations={"title": "Microsoft Docs Search", "read_only_hint": true, "destructive_hint": false, "idempotent_hint": true}
+  microsoft_docs_fetch  annotations={"title": "Microsoft Docs Fetch", "read_only_hint": true, "destructive_hint": false, "idempotent_hint": true}
+  microsoft_code_sample_search  annotations={"title": "Microsoft Code Sample Search", "read_only_hint": true, "destructive_hint": false, "idempotent_hint": true}

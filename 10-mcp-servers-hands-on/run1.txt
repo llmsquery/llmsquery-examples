@@ -1,0 +1,44 @@
+Downloading cryptography (3.8MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+ Downloaded cryptography
+Installed 33 packages in 2.17s
+Downloading lxml (3.9MiB)
+ Downloaded lxml
+Installed 47 packages in 2.84s
+HTTP Request: GET https://example.com/robots.txt "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://example.com/ "HTTP/1.1 200 OK"
+mcp-server-fetch: installing Readability.js's dependencies with npm in C:\Users\you\AppData\Local\uv\cache\archive-v0\bPpjZHqkmjzCWLF1\Lib\site-packages\readabilipy\javascript (first use; this contacts the npm registry)
+
+added 31 packages in 31s
+npm notice
+npm notice New major version of npm available! 11.1.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Installed 32 packages in 1.98s
+[git] protocol 2026-07-28, 15 tools:
+    git_status             readOnlyHint=None
+    git_diff_unstaged      readOnlyHint=None
+    git_diff_staged        readOnlyHint=None
+    git_diff               readOnlyHint=None
+    git_diff_summary       readOnlyHint=None
+    git_commit             readOnlyHint=None
+    git_add                readOnlyHint=None
+    git_reset              readOnlyHint=None
+    git_log                readOnlyHint=None
+    git_create_branch      readOnlyHint=None
+    git_checkout           readOnlyHint=None
+    git_merge              readOnlyHint=None
+    git_show               readOnlyHint=None
+    git_branch             readOnlyHint=None
+    git_remote             readOnlyHint=None
+[git] git_status -> 'Repository status:\nOn branch master\nUntracked files:\n  (use "git add <file>..." to include in what will be committed)\n\tnotes.txt\n\nnothing added to commit but untracked files present (use "git add" to track)'
+[fetch] protocol 2026-07-28, 1 tools:
+    fetch                  readOnlyHint=None
+[fetch] fetch -> 'Contents of https://example.com/:\n# Example Domain\n\nThis domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.'
+[time] protocol 2026-07-28, 3 tools:
+    get_current_time       readOnlyHint=None
+    convert_time           readOnlyHint=None
+    get_time_ago           readOnlyHint=None
+[time] get_current_time -> '{\n  "timezone": "Asia/Dhaka",\n  "datetime": "2026-12-18T19:31:10+06:00",\n  "day_of_week": "Friday",\n  "is_dst": false\n}'
