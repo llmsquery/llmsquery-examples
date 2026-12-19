@@ -1,0 +1,17 @@
+Research notes: Model Context Protocol (MCP) specification history
+
+MCP was announced by Anthropic as an open standard on 25 November 2024. In December 2025 it was donated to the Agentic AI Foundation, a directed fund under the Linux Foundation. Spec revisions are named by date: 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25 and 2026-07-28.
+
+The 2025-03-26 revision introduced the Streamable HTTP transport and deprecated the original HTTP+SSE transport, which used separate SSE and POST endpoints.
+
+Up to the 2025-11-25 revision, every connection began with an initialize handshake. Client and server exchanged protocol versions and capabilities, and on HTTP the server issued an Mcp-Session-Id header that later requests had to carry.
+
+The 2026-07-28 revision makes the protocol stateless. The initialize handshake is removed: each request carries its protocol version and capabilities in _meta. Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+
+The same revision replaces server-initiated requests with Multi Round-Trip Requests (MRTR). When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+
+The 2026-07-28 revision also deprecates three features: sampling, roots and the logging utility. Deprecated features keep working for at least twelve months. Suggested replacements: pass directories as tool parameters instead of roots, call an LLM provider API directly instead of sampling, and log to stderr or OpenTelemetry instead of the logging utility.
+
+On Streamable HTTP, the 2026-07-28 revision requires Mcp-Method and Mcp-Name headers on each POST so gateways can route requests without parsing the body.
+
+Transports remain stdio for local servers and Streamable HTTP for remote servers.
