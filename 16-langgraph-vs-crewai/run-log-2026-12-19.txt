@@ -1,0 +1,241 @@
+# A5 test log, 19 Dec 2026. Windows 11 laptop, Ollama 0.40.22, llama3.2:3b, temperature 0, seed 42, Python 3.12.1
+# langgraph 1.3.5 + langchain-ollama 1.2.0 (.venv-lg); crewai[litellm] 1.15.53 (.venv-crew)
+langgraph        run1 rc=0 wall=  87.6s llm_calls=2 llm_time=74.6s overhead=13.0s prompt_tok=735 out_tok=317 tools_in_req=[0, 0] paths=['/api/chat']
+crewai           run1 rc=0 wall=  97.9s llm_calls=2 llm_time=69.4s overhead=28.5s prompt_tok=924 out_tok=283 tools_in_req=[0, 0] paths=['/v1/chat/completions']
+langgraph        run1 rc=0 wall=  74.3s llm_calls=2 llm_time=68.2s overhead=6.1s prompt_tok=735 out_tok=317 tools_in_req=[0, 0] paths=['/api/chat']
+crewai           run1 rc=0 wall=  72.6s llm_calls=2 llm_time=52.4s overhead=20.2s prompt_tok=924 out_tok=283 tools_in_req=[0, 0] paths=['/v1/chat/completions']
+langgraph        run1 rc=0 wall=  80.8s llm_calls=2 llm_time=76.5s overhead=4.3s prompt_tok=735 out_tok=317 tools_in_req=[0, 0] paths=['/api/chat']
+crewai           run1 rc=0 wall=  96.5s llm_calls=2 llm_time=85.2s overhead=11.3s prompt_tok=924 out_tok=283 tools_in_req=[0, 0] paths=['/v1/chat/completions']
+lg-tool          run1 rc=0 wall= 103.7s llm_calls=3 llm_time=97.3s overhead=6.4s prompt_tok=946 out_tok=227 tools_in_req=[1, 1, 0] paths=['/api/chat']
+crew-tool        run1 rc=0 wall= 120.8s llm_calls=3 llm_time=109.4s overhead=11.4s prompt_tok=1402 out_tok=460 tools_in_req=[1, 1, 0] paths=['/v1/chat/completions']
+lg-hitl          run1 rc=0 wall=  87.3s llm_calls=2 llm_time=82.7s overhead=4.6s prompt_tok=735 out_tok=317 tools_in_req=[0, 0] paths=['/api/chat']
+crew-flow        run1 rc=0 wall=  69.4s llm_calls=2 llm_time=50.7s overhead=18.7s prompt_tok=735 out_tok=317 tools_in_req=[0, 0] paths=['/v1/chat/completions']
+
+langgraph        n=3 median_wall=80.8s calls=[2, 2, 2] median_prompt_tok=735 median_out_tok=317 median_overhead=6.1s
+crewai           n=3 median_wall=96.5s calls=[2, 2, 2] median_prompt_tok=924 median_out_tok=283 median_overhead=20.2s
+lg-tool          n=1 median_wall=103.7s calls=[3] median_prompt_tok=946 median_out_tok=227 median_overhead=6.4s
+crew-tool        n=1 median_wall=120.8s calls=[3] median_prompt_tok=1402 median_out_tok=460 median_overhead=11.4s
+lg-hitl          n=1 median_wall=87.3s calls=[2] median_prompt_tok=735 median_out_tok=317 median_overhead=4.6s
+crew-flow        n=1 median_wall=69.4s calls=[2] median_prompt_tok=735 median_out_tok=317 median_overhead=18.7s
+
+===== langgraph run 1 rc 0 wall 87.6
+FACTS:
+Here are the facts from the source text that answer "What changed in the MCP 2026-07-28 specification revision?":
+
+* The protocol became stateless.
+* The initialize handshake was removed.
+* Servers must implement a new server/discover method to advertise supported versions, capabilities and identity.
+* Client and server capabilities are now carried in _meta.
+* Server-initiated requests were replaced with Multi Round-Trip Requests (MRTR).
+* When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+* The logging utility was deprecated.
+* Sampling, roots, and the logging utility were deprecated.
+* Suggested replacements for deprecated features include pass directories as tool parameters, calling an LLM provider API directly, and logging to stderr or OpenTelemetry.
+* Mcp-Method and Mcp-Name headers are now required on each POST for Streamable HTTP.
+
+SUMMARY:
+Here is a 3-sentence summary of the changes in the MCP 2026-07-28 specification revision:
+
+The MCP protocol became stateless, and the initialize handshake was removed. New requirements were introduced, including the implementation of a server/discover method to advertise supported versions, capabilities, and identity, as well as the use of Multi Round-Trip Requests (MRTR) for server-initiated requests. Additionally, changes were made to the protocol's metadata, logging, and HTTP headers, including the addition of Mcp-Method and Mcp-Name headers on each POST for Streamable HTTP.
+
+--- stderr (tail):
+
+===== crewai run 1 rc 0 wall 97.9
+FACTS:
+The 2026-07-28 revision makes the protocol stateless.
+The initialize handshake is removed: each request carries its protocol version and capabilities in _meta.
+Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+Server-initiated requests are replaced with Multi Round-Trip Requests (MRTR).
+When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+The 2026-07-28 revision deprecates three features: sampling, roots and the logging utility.
+Deprecated features keep working for at least twelve months.
+Suggested replacements: pass directories as tool parameters instead of roots, call an LLM provider API directly instead of sampling, and log to stderr or OpenTelemetry instead of the logging utility.
+On Streamable HTTP, the 2026-07-28 revision requires Mcp-Method and Mcp-Name headers on each POST so gateways can route requests without parsing the body.
+
+SUMMARY:
+The 2026-07-28 revision makes the protocol stateless. The initialize handshake is removed: each request carries its protocol version and capabilities in _meta. Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+
+--- stderr (tail):
+Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+The context window of model 'llama3.2:3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+
+===== langgraph run 1 rc 0 wall 74.3
+FACTS:
+Here are the facts from the source text that answer "What changed in the MCP 2026-07-28 specification revision?":
+
+* The protocol became stateless.
+* The initialize handshake was removed.
+* Servers must implement a new server/discover method to advertise supported versions, capabilities and identity.
+* Client and server capabilities are now carried in _meta.
+* Server-initiated requests were replaced with Multi Round-Trip Requests (MRTR).
+* When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+* The logging utility was deprecated.
+* Sampling, roots, and the logging utility were deprecated.
+* Suggested replacements for deprecated features include pass directories as tool parameters, calling an LLM provider API directly, and logging to stderr or OpenTelemetry.
+* Mcp-Method and Mcp-Name headers are now required on each POST for Streamable HTTP.
+
+SUMMARY:
+Here is a 3-sentence summary of the changes in the MCP 2026-07-28 specification revision:
+
+The MCP protocol became stateless, and the initialize handshake was removed. New requirements were introduced, including the implementation of a server/discover method to advertise supported versions, capabilities, and identity, as well as the use of Multi Round-Trip Requests (MRTR) for server-initiated requests. Additionally, changes were made to the protocol's metadata, logging, and HTTP headers, including the addition of Mcp-Method and Mcp-Name headers on each POST for Streamable HTTP.
+
+--- stderr (tail):
+
+===== crewai run 1 rc 0 wall 72.6
+FACTS:
+The 2026-07-28 revision makes the protocol stateless.
+The initialize handshake is removed: each request carries its protocol version and capabilities in _meta.
+Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+Server-initiated requests are replaced with Multi Round-Trip Requests (MRTR).
+When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+The 2026-07-28 revision deprecates three features: sampling, roots and the logging utility.
+Deprecated features keep working for at least twelve months.
+Suggested replacements: pass directories as tool parameters instead of roots, call an LLM provider API directly instead of sampling, and log to stderr or OpenTelemetry instead of the logging utility.
+On Streamable HTTP, the 2026-07-28 revision requires Mcp-Method and Mcp-Name headers on each POST so gateways can route requests without parsing the body.
+
+SUMMARY:
+The 2026-07-28 revision makes the protocol stateless. The initialize handshake is removed: each request carries its protocol version and capabilities in _meta. Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+
+--- stderr (tail):
+Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+The context window of model 'llama3.2:3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+
+===== langgraph run 1 rc 0 wall 80.8
+FACTS:
+Here are the facts from the source text that answer "What changed in the MCP 2026-07-28 specification revision?":
+
+* The protocol became stateless.
+* The initialize handshake was removed.
+* Servers must implement a new server/discover method to advertise supported versions, capabilities and identity.
+* Client and server capabilities are now carried in _meta.
+* Server-initiated requests were replaced with Multi Round-Trip Requests (MRTR).
+* When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+* The logging utility was deprecated.
+* Sampling, roots, and the logging utility were deprecated.
+* Suggested replacements for deprecated features include pass directories as tool parameters, calling an LLM provider API directly, and logging to stderr or OpenTelemetry.
+* Mcp-Method and Mcp-Name headers are now required on each POST for Streamable HTTP.
+
+SUMMARY:
+Here is a 3-sentence summary of the changes in the MCP 2026-07-28 specification revision:
+
+The MCP protocol became stateless, and the initialize handshake was removed. New requirements were introduced, including the implementation of a server/discover method to advertise supported versions, capabilities, and identity, as well as the use of Multi Round-Trip Requests (MRTR) for server-initiated requests. Additionally, changes were made to the protocol's metadata, logging, and HTTP headers, including the addition of Mcp-Method and Mcp-Name headers on each POST for Streamable HTTP.
+
+--- stderr (tail):
+
+===== crewai run 1 rc 0 wall 96.5
+FACTS:
+The 2026-07-28 revision makes the protocol stateless.
+The initialize handshake is removed: each request carries its protocol version and capabilities in _meta.
+Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+Server-initiated requests are replaced with Multi Round-Trip Requests (MRTR).
+When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+The 2026-07-28 revision deprecates three features: sampling, roots and the logging utility.
+Deprecated features keep working for at least twelve months.
+Suggested replacements: pass directories as tool parameters instead of roots, call an LLM provider API directly instead of sampling, and log to stderr or OpenTelemetry instead of the logging utility.
+On Streamable HTTP, the 2026-07-28 revision requires Mcp-Method and Mcp-Name headers on each POST so gateways can route requests without parsing the body.
+
+SUMMARY:
+The 2026-07-28 revision makes the protocol stateless. The initialize handshake is removed: each request carries its protocol version and capabilities in _meta. Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+
+--- stderr (tail):
+Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+The context window of model 'llama3.2:3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+
+===== lg-tool run 1 rc 0 wall 103.7
+[human] Use the read_notes tool to read 'mcp-notes.txt'. Then list the facts from it that answer: What changed in the MCP 2026-07-28 specification revision?
+Use only the file. One fact per line.
+[ai] tool_calls=[{'name': 'read_notes', 'args': {'filename': 'mcp-notes.txt'}, 'id': '5e1dcfb3-36df-4b20-953a-980e4e48156e', 'type': 'tool_call'}]
+[tool] Research notes: Model Context Protocol (MCP) specification history
+
+MCP was announced by Anthropic as an open standard on 25 November 2024. In December 2025 it was donated to the Agentic AI Foundation, a directed fund under the Linux Foundation. Spec revisions are named by date: 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25 and 2026-07-28.
+
+The 2025-03-26 revision introduced the Streamable HTTP transport and deprecated the original HTTP+SSE transport, which used separate SSE and POST endpoints.
+
+Up to the 2025-11-25 revision, every connection began with an initialize handshake. Client and ser
+[ai] Here are the facts that answer the original user question:
+
+* The 2026-07-28 revision makes the protocol stateless.
+* The initialize handshake is removed: each request carries its protocol version and capabilities in _meta.
+* Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.
+* The 2026-07-28 revision replaces server-initiated requests with Multi Round-Trip Requests (MRTR).
+* The 2026-07-28 revision deprecates three features: sampling, roots and the logging utility.
+[ai] The 2026-07-28 revision of the MCP specification makes the protocol stateless. The revision also removes the initialize handshake, replaces server-initiated requests with Multi Round-Trip Requests (MRTR), and deprecates features such as sampling, roots, and the logging utility. Additionally, servers must now implement a new server/discover method to advertise supported versions, capabilities, and identity.
+
+--- stderr (tail):
+
+===== crew-tool run 1 rc 0 wall 120.8
+FACTS:
+['The 2025-03-26 revision introduced the Streamable HTTP transport and deprecated the original HTTP+SSE transport, which used separate SSE and POST endpoints.', 
+ 'Up to the 2025-11-25 revision, every connection began with an initialize handshake. Client and server exchanged protocol versions and capabilities, and on HTTP the server issued an Mcp-Session-Id header that later requests had to carry.', 
+ 'The 2026-07-28 revision makes the protocol stateless. The initialize handshake is removed: each request carries its protocol version and capabilities in _meta. Servers must implement a new server/discover method to advertise supported versions, capabilities and identity; clients may call it first but do not have to.', 
+ 'The 2026-07-28 revision replaces server-initiated requests with Multi Round-Trip Requests (MRTR). When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.', 
+ 'The 2026-07-28 revision also deprecates three features: sampling, roots and the logging utility. Deprecated features keep working for at least twelve months. Suggested replacements: pass directories as tool parameters instead of roots, call an LLM provider API directly instead of sampling, and log to stderr or OpenTelemetry instead of the logging utility.', 
+ 'On Streamable HTTP, the 2026-07-28 revision requires Mcp-Method and Mcp-Name headers on each POST so gateways can route requests without parsing the body.', 
+ 'Transports remain stdio for local servers and Streamable HTTP for remote servers.'],
+
+SUMMARY:
+The 2025-03-26 revision introduced the Streamable HTTP transport and deprecated the original HTTP+SSE transport, which used separate SSE and POST endpoints. Up to the 2025-11-25 revision, every connection began with an initialize handshake. The 2026-07-28 revision makes the protocol stateless, removing the initialize handshake and introducing Multi Round-Trip Requests (MRTR) and requiring Mcp-Method and Mcp-Name headers on each POST for Streamable HTTP.
+
+--- stderr (tail):
+ different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'llama3.2:3b': assuming one token per four characters because a native token count is unavailable.
+
+===== lg-hitl run 1 rc 0 wall 87.3
+PAUSED BEFORE: ('review',)
+INTERRUPT PAYLOAD KEYS: ['facts_to_check']
+RESUMED. SUMMARY:
+Here is a 3-sentence summary of the changes in the MCP 2026-07-28 specification revision:
+
+The MCP protocol became stateless, and the initialize handshake was removed. New requirements were introduced, including the implementation of a server/discover method to advertise supported versions, capabilities, and identity, as well as the use of Multi Round-Trip Requests (MRTR) for server-initiated requests. Additionally, changes were made to the protocol's metadata, logging, and HTTP headers, including the addition of Mcp-Method and Mcp-Name headers on each POST for Streamable HTTP.
+CHECKPOINTS SAVED: 5
+
+--- stderr (tail):
+
+===== crew-flow run 1 rc 0 wall 69.4
+                                                                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────── ✅ Flow Method Completed ──────────────────────────┐
+│                                                                             │
+│  Method: summarise                                                          │
+│  Status: Completed                                                          │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────── ✅ Flow Completion ─────────────────────────────┐
+│                                                                             │
+│  Flow Execution Completed                                                   │
+│  Name: ResearchFlow                                                         │
+│  ID: dead7388-b0cb-4379-8e55-9582f2e0f916                                   │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+FACTS:
+Here are the facts from the source text that answer "What changed in the MCP 2026-07-28 specification revision?":
+
+* The protocol became stateless.
+* The initialize handshake was removed.
+* Servers must implement a new server/discover method to advertise supported versions, capabilities and identity.
+* Client and server capabilities are now carried in _meta.
+* Server-initiated requests were replaced with Multi Round-Trip Requests (MRTR).
+* When a tool needs user input, the server returns a result with resultType "input_required", and the client retries the original call with the answers attached.
+* The logging utility was deprecated.
+* Sampling, roots, and the logging utility were deprecated.
+* Suggested replacements for deprecated features include pass directories as tool parameters, calling an LLM provider API directly, and logging to stderr or OpenTelemetry.
+* Mcp-Method and Mcp-Name headers are now required on each POST for Streamable HTTP.
+
+SUMMARY:
+Here is a 3-sentence summary of the changes in the MCP 2026-07-28 specification revision:
+
+The MCP protocol became stateless, and the initialize handshake was removed. New requirements were introduced, including the implementation of a server/discover method to advertise supported versions, capabilities, and identity, as well as the use of Multi Round-Trip Requests (MRTR) for server-initiated requests. Additionally, changes were made to the protocol's metadata, logging, and HTTP headers, including the addition of Mcp-Method and Mcp-Name headers on each POST for Streamable HTTP.
+
+--- stderr (tail):
+
