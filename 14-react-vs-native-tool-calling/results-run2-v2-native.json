@@ -1,0 +1,67 @@
+[
+ {
+  "mode": "native",
+  "question": "Who leads Project Heron?",
+  "expected": "Daniel Reyes",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 33.67028480002773,
+  "prompt_tokens": 410,
+  "output_tokens": 20,
+  "answer": "I don't know."
+ },
+ {
+  "mode": "native",
+  "question": "In which city is the office of the person who leads Project Falcon?",
+  "expected": "Lisbon",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 83.39251700000023,
+  "prompt_tokens": 426,
+  "output_tokens": 32,
+  "answer": "I don't have information on the city where Maya Okafor's office is located."
+ },
+ {
+  "mode": "native",
+  "question": "What is the combined budget of Project Falcon and Project Heron in EUR?",
+  "expected": "79,500",
+  "llm_calls": 2,
+  "tool_calls": 3,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 90.92746540001826,
+  "prompt_tokens": 540,
+  "output_tokens": 157,
+  "answer": "I apologize for the incomplete response earlier. Here's the corrected response:\n\nProject Falcon is a data-pipeline rewrite led by Maya Okafor. Kickoff: 3 March 2026. Budget: 48,000 EUR.\n\nProject Heron is a customer-support chatbot led by Daniel Reyes. Kickoff: 17 August 2026. Budget: 31,500 EUR.\n\n{\"name\": \"calculate\", \"parameters\": {\"expression\":\"48,000 + 31,500\"}}"
+ },
+ {
+  "mode": "native",
+  "question": "How many years after their office opened did the leader of Project Heron join the company?",
+  "expected": "4",
+  "llm_calls": 1,
+  "tool_calls": 0,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 25.61709630000405,
+  "prompt_tokens": 264,
+  "output_tokens": 23,
+  "answer": "{\"name\":\"search\",\"\"parameters\":{\"query\":\"Project Heron office opening date and leader joining date\"}}"
+ },
+ {
+  "mode": "native",
+  "question": "What is the budget of Project Osprey?",
+  "expected": "unknown (no such page)",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 12.574431399989408,
+  "prompt_tokens": 420,
+  "output_tokens": 30,
+  "answer": "I don't know what the budget of Project Osprey is."
+ }
+]

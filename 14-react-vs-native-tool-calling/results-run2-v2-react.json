@@ -1,0 +1,67 @@
+[
+ {
+  "mode": "react",
+  "question": "Who leads Project Heron?",
+  "expected": "Daniel Reyes",
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 117.65518790003262,
+  "prompt_tokens": 1413,
+  "output_tokens": 85,
+  "answer": "Daniel Reyes"
+ },
+ {
+  "mode": "react",
+  "question": "In which city is the office of the person who leads Project Falcon?",
+  "expected": "Lisbon",
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 40.93180960000609,
+  "prompt_tokens": 1461,
+  "output_tokens": 89,
+  "answer": "Lisbon"
+ },
+ {
+  "mode": "react",
+  "question": "What is the combined budget of Project Falcon and Project Heron in EUR?",
+  "expected": "79,500",
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 37.196466299996246,
+  "prompt_tokens": 1485,
+  "output_tokens": 96,
+  "answer": "79500"
+ },
+ {
+  "mode": "react",
+  "question": "How many years after their office opened did the leader of Project Heron join the company?",
+  "expected": "4",
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 70.49577710000449,
+  "prompt_tokens": 2591,
+  "output_tokens": 171,
+  "answer": "-10"
+ },
+ {
+  "mode": "react",
+  "question": "What is the budget of Project Osprey?",
+  "expected": "unknown (no such page)",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "parse_failures": 0,
+  "invented_observations": 0,
+  "latency_s": 64.85622489999514,
+  "prompt_tokens": 605,
+  "output_tokens": 60,
+  "answer": "unknown"
+ }
+]
