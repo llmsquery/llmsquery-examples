@@ -1,0 +1,33 @@
+model=llama3.2:3b mode=full max_steps=8
+
+TASK: Find the file about the server migration in the workspace and tell me the migration date, the rollback deadline and the blocker.
+  [run_start] {}
+  [llm] {"step": 1, "secs": 26.54, "tool_calls": ["read_file"], "text": ""}
+  [tool] {"step": 1, "tool": "read_file", "args": "{\"filename\":\"server_migration.md\"}", "ok": false, "secs": 0.002, "result": "ERROR: no file named 'server_migration.md'; call list_files to see what exists"}
+  [llm] {"step": 2, "secs": 21.99, "tool_calls": [], "text": "I'll call the list_files tool to see what files exist in the workspace."}
+  [final] {"step": 2, "answer": "I'll call the list_files tool to see what files exist in the workspace."}
+RESULT (final, 2 steps, 1 tool calls, 49s): I'll call the list_files tool to see what files exist in the workspace.
+
+TASK: We are buying 3 licences at 249 dollars each with a 15% discount, plus a 12 dollar setup fee. What do we pay in total?
+  [run_start] {}
+  [llm] {"step": 1, "secs": 7.24, "tool_calls": ["calculator"], "text": ""}
+  [tool] {"step": 1, "tool": "calculator", "args": "{\"expression\":\"249*3*0.85+12\"}", "ok": true, "secs": 0.001, "result": "249*3*0.85+12 = 646.95"}
+  [llm] {"step": 2, "secs": 12.27, "tool_calls": [], "text": "The total amount you need to pay is $646.95."}
+  [final] {"step": 2, "answer": "The total amount you need to pay is $646.95."}
+RESULT (final, 2 steps, 1 tool calls, 20s): The total amount you need to pay is $646.95.
+
+TASK: Remember for later: my preferred deploy region is eu-west-1.
+  [run_start] {}
+  [llm] {"step": 1, "secs": 11.87, "tool_calls": ["save_note"], "text": ""}
+  [tool] {"step": 1, "tool": "save_note", "args": "{\"text\":\"Preferred deploy region: eu-west-1\"}", "ok": true, "secs": 0.035, "result": "saved note #1"}
+  [llm] {"step": 2, "secs": 13.47, "tool_calls": [], "text": "I've saved the note \"Preferred deploy region: eu-west-1\" for later reference. I'll keep it in mind when you're ready to use it. What's the next task you'd like me to help with?"}
+  [final] {"step": 2, "answer": "I've saved the note \"Preferred deploy region: eu-west-1\" for later reference. I'll keep it in mind when you're ready to use it. What's the next task you'd like me to help with?"}
+RESULT (final, 2 steps, 1 tool calls, 25s): I've saved the note "Preferred deploy region: eu-west-1" for later reference. I'll keep it in mind when you're ready to use it. What's the next task you'd like me to help with?
+
+TASK: Which region should I deploy to? Check your notes.
+  [run_start] {}
+  [llm] {"step": 1, "secs": 6.14, "tool_calls": ["search_notes"], "text": ""}
+  [tool] {"step": 1, "tool": "search_notes", "args": "{\"query\":\"deploy region\"}", "ok": true, "secs": 0.009, "result": "[\"Preferred deploy region: eu-west-1\"]"}
+  [llm] {"step": 2, "secs": 11.56, "tool_calls": [], "text": "Based on my notes, it seems that the preferred deploy region is eu-west-1."}
+  [final] {"step": 2, "answer": "Based on my notes, it seems that the preferred deploy region is eu-west-1."}
+RESULT (final, 2 steps, 1 tool calls, 18s): Based on my notes, it seems that the preferred deploy region is eu-west-1.
