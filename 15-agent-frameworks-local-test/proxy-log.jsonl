@@ -1,0 +1,25 @@
+{"marker": "Q1 LangGraph"}
+{"label": "", "path": "/api/chat", "stream": true, "messages": 1, "tools": 1, "system_chars": 0, "prompt_tokens": 173, "output_tokens": 18, "options": {"temperature": 0.0}, "temperature": null}
+{"label": "", "path": "/api/chat", "stream": true, "messages": 3, "tools": 1, "system_chars": 0, "prompt_tokens": 127, "output_tokens": 27, "options": {"temperature": 0.0}, "temperature": null}
+{"marker": "Q1 Pydantic AI"}
+{"label": "", "path": "/v1/chat/completions", "stream": false, "messages": 1, "tools": 1, "system_chars": 0, "prompt_tokens": 173, "output_tokens": 18, "options": null, "temperature": 0}
+{"label": "", "path": "/v1/chat/completions", "stream": false, "messages": 3, "tools": 1, "system_chars": 0, "prompt_tokens": 127, "output_tokens": 27, "options": null, "temperature": 0}
+{"marker": "Q1 smolagents"}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 2, "tools": 2, "system_chars": 1, "prompt_tokens": 1076, "output_tokens": 22, "options": null, "temperature": 0}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 4, "tools": 2, "system_chars": 1, "prompt_tokens": 1160, "output_tokens": 41, "options": null, "temperature": 0}
+{"marker": "Q1 OpenAI Agents SDK"}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 1, "tools": 1, "system_chars": 0, "prompt_tokens": 178, "output_tokens": 18, "options": null, "temperature": 0.0}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 3, "tools": 1, "system_chars": 0, "prompt_tokens": 127, "output_tokens": 27, "options": null, "temperature": 0.0}
+{"marker": "Q2 LangGraph"}
+{"label": "", "path": "/api/chat", "stream": true, "messages": 1, "tools": 1, "system_chars": 0, "prompt_tokens": 172, "output_tokens": 17, "options": {"temperature": 0.0}, "temperature": null}
+{"label": "", "path": "/api/chat", "stream": true, "messages": 3, "tools": 1, "system_chars": 0, "prompt_tokens": 108, "output_tokens": 51, "options": {"temperature": 0.0}, "temperature": null}
+{"marker": "Q2 Pydantic AI"}
+{"label": "", "path": "/v1/chat/completions", "stream": false, "messages": 1, "tools": 1, "system_chars": 0, "prompt_tokens": 172, "output_tokens": 17, "options": null, "temperature": 0}
+{"label": "", "path": "/v1/chat/completions", "stream": false, "messages": 3, "tools": 1, "system_chars": 0, "prompt_tokens": 108, "output_tokens": 49, "options": null, "temperature": 0}
+{"marker": "Q2 smolagents"}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 2, "tools": 2, "system_chars": 1, "prompt_tokens": 1075, "output_tokens": 21, "options": null, "temperature": 0}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 4, "tools": 2, "system_chars": 1, "prompt_tokens": 1141, "output_tokens": 21, "options": null, "temperature": 0}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 6, "tools": 2, "system_chars": 1, "prompt_tokens": 1208, "output_tokens": 25, "options": null, "temperature": 0}
+{"marker": "Q2 OpenAI Agents SDK"}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 1, "tools": 1, "system_chars": 0, "prompt_tokens": 177, "output_tokens": 17, "options": null, "temperature": 0.0}
+{"label": "", "path": "/v1/chat/completions", "stream": null, "messages": 3, "tools": 1, "system_chars": 0, "prompt_tokens": 108, "output_tokens": 49, "options": null, "temperature": 0.0}

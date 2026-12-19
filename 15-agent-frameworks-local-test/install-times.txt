@@ -1,0 +1,6 @@
+Install wall time with pip (network-dependent), 19 Dec 2026, from 'time pip install -q ...':
+langgraph==1.3.5 + langchain-ollama==1.2.0: 53.5 s
+pydantic-ai-slim[openai]==2.82.0: 1 min 52.6 s
+smolagents[openai]==1.26.1: 2 min 3.8 s
+openai-agents==0.28.0: 1 min 57.1 s
+Baseline empty venv: 14.6 MB (pip ~16 MB on disk incl. caches counted in site-packages).
