@@ -14,8 +14,18 @@ Test machine for the local-LLM folders: Intel i5-1135G7 laptop, 7.7 GB RAM, NVID
 | `06-mcp-client-configs` | Tested configs for Claude Desktop, Cursor and VS Code Copilot, plus two broken ones | [Add an MCP server to Claude Desktop, Cursor and VS Code](https://llmsquery.com/add-mcp-server-to-cursor/) |
 | `07-mcp-vs-rest-api` | One REST API called directly and as an MCP tool; token cost measured | [MCP vs API](https://llmsquery.com/mcp-vs-api/) |
 | `08-mcp-oauth-demo` | Local demo of the 401, Protected Resource Metadata, scope errors and PKCE | [MCP OAuth 2.1](https://llmsquery.com/mcp-oauth/) |
+| `09-mcp-tool-poisoning-demo` | A harmless lab showing MCP tool poisoning | [MCP Security Risks](https://llmsquery.com/mcp-security-risks/) |
+| `10-mcp-servers-hands-on` | Scripts that start popular MCP servers, list their tools and check guardrails | [Best MCP Servers for Developers in 2026](https://llmsquery.com/best-mcp-servers/) |
+| `11-mcp-vs-a2a-demo` | A stock-lookup MCP server, an A2A agent and an orchestrator that uses both, with the raw HTTP requests and responses | [MCP vs A2A](https://llmsquery.com/mcp-vs-a2a/) |
+| `12-first-ai-agent` | A minimal tool-using agent loop over a small workspace, two versions, with the real run log | [What Are AI Agents? How They Work, Architecture, and Real Examples](https://llmsquery.com/what-are-ai-agents/) |
+| `13-agent-vs-workflow-vs-chatbot` | The same task done three ways (chatbot, fixed workflow, agent) on a local model | [AI Agent vs Agentic Workflow vs Chatbot](https://llmsquery.com/ai-agent-vs-agentic-workflow/) |
+| `14-react-vs-native-tool-calling` | Text ReAct vs native tool calls on the same 5 questions with a local 3B model | [ReAct Prompting Explained](https://llmsquery.com/react-prompting/) |
+| `15-agent-frameworks-local-test` | One single-tool agent in LangGraph, Pydantic AI, smolagents and the OpenAI Agents SDK against Ollama | [Best AI Agent Frameworks in 2026](https://llmsquery.com/best-ai-agent-frameworks/) |
+| `16-langgraph-vs-crewai` | The same research task in LangGraph and CrewAI (crew and Flow), every LLM call counted through a proxy | [LangGraph vs CrewAI](https://llmsquery.com/langgraph-vs-crewai/) |
+| `17-miniagent-from-scratch` | A framework-free AI agent | [How to Build an AI Agent in Python from Scratch (No Framework)](https://llmsquery.com/build-ai-agent-python/) |
+| `18-llm-function-calling-demo` | The function-calling cycle in plain Python against a local model | [How LLM Function Calling Works (with a Python Example)](https://llmsquery.com/llm-function-calling/) |
 
-Some articles are scheduled and will be live by mid-January 2027.
+Some articles are scheduled and will be live by early February 2027.
 
 ## Running an example
 
