@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 13:31:22 GMT
+server: uvicorn
+etag: W/"b274f81911756459d5bc00e2bda58d861f63ae6966cff84ccec1b5f3df53f732"
+content-length: 542
+content-type: application/json
+
+{"name":"Stock Agent","description":"Answers stock questions about our products. Uses an MCP warehouse tool internally.","supportedInterfaces":[{"url":"http://127.0.0.1:9999","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"version":"1.0.0","capabilities":{"streaming":true},"defaultInputModes":["text/plain"],"defaultOutputModes":["text/plain"],"skills":[{"id":"stock_check","name":"Stock check","description":"Tells you whether a SKU is in stock and how many units are left.","tags":["inventory"],"examples":["Is KB-101 in stock?"]}]}

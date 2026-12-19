@@ -1,0 +1,4 @@
+MCP tools/call check_stock {"sku": "KB-101"} -> {"sku": "KB-101", "units": 14}
+MCP tools/call check_stock {"sku": "MS-202"} -> {"sku": "MS-202", "units": 0}
+Version mismatch: actual='9.9', expected='1.0'
+Version mismatch: actual='0.3', expected='1.0'
