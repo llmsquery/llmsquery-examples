@@ -1,0 +1,16 @@
+mcp-server-git==2026.12.18: protocol 2026-07-28, 15 tools
+  git_status  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_diff_unstaged  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_diff_staged  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_diff  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_diff_summary  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_commit  annotations={"read_only_hint": false, "destructive_hint": false, "idempotent_hint": false, "open_world_hint": false}
+  git_add  annotations={"read_only_hint": false, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_reset  annotations={"read_only_hint": false, "destructive_hint": true, "idempotent_hint": true, "open_world_hint": false}
+  git_log  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_create_branch  annotations={"read_only_hint": false, "destructive_hint": false, "idempotent_hint": false, "open_world_hint": false}
+  git_checkout  annotations={"read_only_hint": false, "destructive_hint": true, "idempotent_hint": false, "open_world_hint": false}
+  git_merge  annotations={"read_only_hint": false, "destructive_hint": true, "idempotent_hint": true, "open_world_hint": false}
+  git_show  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_branch  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
+  git_remote  annotations={"read_only_hint": true, "destructive_hint": false, "idempotent_hint": true, "open_world_hint": false}
