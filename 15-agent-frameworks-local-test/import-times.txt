@@ -1,0 +1,4 @@
+langgraph [3.19, 3.04, 3.12]
+pydanticai [4.39, 4.02, 4.1]
+smolagents [1.84, 1.63, 1.44]
+oaiagents [3.57, 3.12, 3.28]
