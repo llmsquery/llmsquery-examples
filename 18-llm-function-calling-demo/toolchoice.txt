@@ -1,0 +1,3 @@
+"none" -> [('track_parcel', '{"tracking_id":"LQ1001"}')]
+"required" -> [('track_parcel', '{"tracking_id":"LQ1001"}')]
+{"type": "function", "function": {"name": "shipping_quote"}} -> [('track_parcel', '{"tracking_id":"LQ1001"}')]

@@ -1,0 +1,79 @@
+### A. native /api/chat: assistant message
+{
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_51041tp1",
+      "function": {
+        "index": 0,
+        "name": "track_parcel",
+        "arguments": {
+          "tracking_id": "LQ1001"
+        }
+      }
+    },
+    {
+      "id": "call_h32nlc59",
+      "function": {
+        "index": 1,
+        "name": "track_parcel",
+        "arguments": {
+          "tracking_id": "LQ1002"
+        }
+      }
+    }
+  ]
+}
+
+### B. OpenAI-compatible /v1/chat/completions: choices[0].message
+{
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_r5tppa7y",
+      "index": 0,
+      "type": "function",
+      "function": {
+        "name": "track_parcel",
+        "arguments": "{\"tracking_id\":\"LQ1001\"}"
+      }
+    },
+    {
+      "id": "call_cgccscw0",
+      "index": 1,
+      "type": "function",
+      "function": {
+        "name": "track_parcel",
+        "arguments": "{\"tracking_id\":\"LQ1002\"}"
+      }
+    }
+  ]
+}
+finish_reason: tool_calls
+
+### C. OpenAI-compatible /v1/responses: output items
+[
+  {
+    "id": "fc_resp_AUD3TZUXFV43HQPMG4L3R2RKSH_0",
+    "type": "function_call",
+    "status": "completed",
+    "call_id": "call_izyfcn8y",
+    "name": "track_parcel",
+    "arguments": "{\"tracking_id\":\"LQ1001\"}"
+  },
+  {
+    "id": "fc_resp_AUD3TZUXFV43HQPMG4L3R2RKSH_1",
+    "type": "function_call",
+    "status": "completed",
+    "call_id": "call_4jdwsv50",
+    "name": "track_parcel",
+    "arguments": "{\"tracking_id\":\"LQ1002\"}"
+  }
+]
+
+### D. what the model actually generates (raw prompt via /api/generate, raw=true)
+'{"name":"track_parcel","parameters":{"tracking_id":"LQ1001"}}; {"name":"track_parcel","parameters":{"tracking_id":"LQ1002"}}'
+prompt_eval_count: 272 eval_count: 36
+native prompt_eval_count: 270

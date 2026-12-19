@@ -1,0 +1,22 @@
+
+=== user: Where are my parcels LQ1001 and LQ1002?
+[step 1] model requested 2 tool call(s):
+   -> track_parcel({"tracking_id": "LQ1001"})
+   <- {"ok": {"tracking_id": "LQ1001", "status": "out for delivery", "city": "Dhaka", "eta": "today 18:00"}}
+   -> track_parcel({"tracking_id": "LQ1002"})
+   <- {"ok": {"tracking_id": "LQ1002", "status": "held at customs", "city": "Chattogram", "eta": "unknown"}}
+[step 2] final answer: Your parcel LQ1001 is currently out for delivery and is expected to be delivered today at 18:00 in Dhaka. 
+
+Unfortunately, parcel LQ1002 is currently held at customs in Chattogram and its estimated time of arrival is unknown.
+
+=== user: How much does it cost to send a 2.5 kg parcel to India?
+[step 1] model requested 1 tool call(s):
+   -> shipping_quote({"country": "India", "weight_kg": "2.5"})
+   <- {"ok": {"country": "India", "weight_kg": 2.5, "price_usd": 11.25}}
+[step 2] final answer: The cost to send a 2.5 kg parcel to India is $11.25 USD.
+
+=== user: Can you track parcel LQ9999 for me?
+[step 1] model requested 1 tool call(s):
+   -> track_parcel({"tracking_id": "LQ9999"})
+   <- {"error": "No parcel with tracking ID 'LQ9999'. IDs look like LQ1001."}
+[step 2] final answer: I've checked on the parcel status for you, but unfortunately, I couldn't find any information on a parcel with tracking ID 'LQ9999'. The tracking ID you provided doesn't seem to be valid. Can you please double-check the tracking ID and try again?
